@@ -15,13 +15,13 @@ theway lock pixelfactoryio/theway-hello-world@v1
 Run the workflow in Claude Code:
 
 ```text
-/theway:workflow --workflow pixelfactoryio/theway-hello-world/workflows/hello.yaml@v1
+/theway:workflow pixelfactoryio/theway-hello-world/hello@v1
 ```
 
 The step reports `Hello, world!`. To greet someone else, give a name:
 
 ```text
-/theway:workflow --workflow pixelfactoryio/theway-hello-world/workflows/hello.yaml@v1 name=Ada
+/theway:workflow pixelfactoryio/theway-hello-world/hello@v1 name=Ada
 ```
 
 ## A workflow of your own
@@ -40,16 +40,16 @@ A pointer is a workflow of yours that runs this workflow under its own name, wit
 ```yaml
 version: theway.workflow/v1beta1
 description: Greet the team
-uses: pixelfactoryio/theway-hello-world/workflows/hello.yaml@v1
+uses: pixelfactoryio/theway-hello-world/hello@v1
 with:
   name: team
 ```
 
-Saved in your theway home as `workflows/greet-team.yaml`, it runs with `/theway:workflow --workflow greet-team` and reports `Hello, team!`.
+Saved in your theway home as `workflows/greet-team.yaml`, it runs with `/theway:workflow greet-team` and reports `Hello, team!`.
 
 ## Requirements
 
-theway with the `lock` command, and Claude Code. The prompt needs no runtime and no permission rule.
+theway 0.32.0 or later, and Claude Code. The prompt needs no runtime and no permission rule.
 
 ## Versions
 
